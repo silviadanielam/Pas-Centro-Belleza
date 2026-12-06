@@ -69,7 +69,7 @@ public class ReservaController {
             @Valid @RequestBody ConsultarReservaRequest datos,
             HttpServletRequest peticion) {
 
-        String identificador = peticion.getRemoteAddr();
+        String identificador = identificarCliente(peticion);
 
         var resultado = controlIntentosService.consultar(
                 datos.code(), identificador);
@@ -122,7 +122,7 @@ public ResponseEntity<?> cancelar(
     // Verificar primero el código y el bloqueo de consultas.
     var resultado = controlIntentosService.consultar(
             datos.code(),
-            peticion.getRemoteAddr()
+            identificarCliente(peticion)
     );
 
     return switch (resultado.estado()) {
@@ -174,6 +174,16 @@ public ResponseEntity<?> cancelar(
                         null
                 ));
     };
+}
+
+private String identificarCliente(HttpServletRequest peticion) {
+    String ipReal = peticion.getHeader("X-Real-IP");
+
+    if (ipReal != null && !ipReal.isBlank()) {
+        return ipReal.trim();
+    }
+
+    return peticion.getRemoteAddr();
 }
 
 }
