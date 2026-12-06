@@ -1,0 +1,50 @@
+# ========================================
+# PAS CENTRO DE BELLEZA
+# Archivos excluidos de GitHub
+# ========================================
+
+# Variables de entorno y contraseñas
+.env
+.env.*
+!.env.example
+
+# Configuraciones privadas
+application-local.properties
+application-secrets.properties
+
+# Dependencias y compilaciones de React
+node_modules/
+dist/
+dist-ssr/
+.output/
+.vinxi/
+.tanstack/
+.nitro/
+.wrangler/
+
+# Compilaciones de Java y Maven
+target/
+*.class
+
+# Registros y archivos temporales
+*.log
+*.tmp
+*.pid
+
+# Configuración de editores
+.vscode/
+.idea/
+*.iml
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de claves y certificados privados
+*.pem
+*.key
+*.p12
+*.jks
+
+# Configuración local de Railway CLI
+.railway/
